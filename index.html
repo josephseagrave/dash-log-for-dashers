@@ -182,42 +182,88 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
   .install-hide{display:none!important}
   .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
 }
-/* ---- Offer check ---- */
+/* ---- Offer check: the 5-second version ---- */
 .offer-card{background:#13171c;color:#fff;border-radius:var(--radius);padding:22px;margin-top:22px}
 .offer-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .offer-head h2{font-size:30px;text-transform:uppercase;color:#fff}
 .offer-head h2 span{color:#ff4a2d}
 .offer-head p{color:#c3ccd5;font-size:15px;line-height:1.55;margin-top:6px;max-width:560px}
-.offer-grid{display:grid;gap:16px;margin-top:18px}
-@media(min-width:920px){.offer-grid{grid-template-columns:1.15fr .85fr;align-items:stretch}}
-.offer-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.offer-field{display:flex;flex-direction:column;gap:6px}
-.offer-field.full{grid-column:1/-1}
-.offer-field label{font-size:13px;font-weight:800;color:#e8edf2}
-.offer-field label span{color:#9aa6b2;font-weight:600}
-.offer-field input{width:100%;min-height:58px;border:1.5px solid rgba(255,255,255,.28);background:#232a33;color:#fff;border-radius:14px;padding:10px 14px;font-size:21px;font-weight:800;outline:none}
-.offer-field input::placeholder{color:#7d8894;font-weight:600}
-.offer-field input:focus{border-color:#ff4a2d;box-shadow:0 0 0 3px rgba(255,48,8,.28)}
-.offer-presets{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;align-items:center}
-.offer-presets span{font-size:13px;font-weight:800;color:#9aa6b2}
-.offer-presets button{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;font-weight:800;cursor:pointer}
-.offer-presets button:active{background:#ff3008;border-color:#ff3008}
-.verdict{border-radius:16px;padding:20px;background:#232a33;border:1.5px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.offer-main{display:grid;gap:14px;margin-top:18px;grid-template-areas:"inputs" "verdict" "clear"}
+@media(min-width:920px){.offer-main{grid-template-columns:1.1fr .9fr;grid-template-areas:"inputs verdict" "clear verdict";align-items:stretch}}
+.quick-inputs{grid-area:inputs;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quick-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.quick-field label{font-size:14px;font-weight:800;color:#e8edf2}
+.quick-field label span{color:#9aa6b2;font-weight:600}
+.quick-wrap{position:relative}
+.quick-wrap .unit{position:absolute;top:50%;transform:translateY(-50%);font-family:Archivo,Manrope,sans-serif;font-size:24px;font-weight:800;color:#7d8894;pointer-events:none}
+.quick-wrap .unit.pre{left:16px}
+.quick-wrap .unit.post{right:16px;font-size:18px}
+.quick-field input{width:100%;min-height:88px;border:2px solid rgba(255,255,255,.3);background:#232a33;color:#fff;border-radius:16px;padding:12px 44px 12px 40px;font-family:Archivo,Manrope,sans-serif;font-size:38px;font-weight:800;letter-spacing:-.02em;outline:none;text-align:center}
+.quick-field input::placeholder{color:#5d6874}
+.quick-field input:focus{border-color:#ff4a2d;box-shadow:0 0 0 3px rgba(255,48,8,.3)}
+@media(max-width:400px){.quick-field input{font-size:32px;padding:12px 36px 12px 34px;min-height:80px}.quick-wrap .unit.pre{left:12px}.quick-wrap .unit.post{right:12px}}
+.offer-clear{grid-area:clear;width:100%;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-size:15px}
+.offer-clear:active{background:#ff3008;border-color:#ff3008}
+.verdict{grid-area:verdict;border-radius:16px;padding:20px;background:#232a33;border:1.5px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:center}
 .verdict.green{background:#0b3d37;border-color:#2dd4bf}
 .verdict.amber{background:#3d2e08;border-color:#fbbf24}
 .verdict.red{background:#420f08;border-color:#ff4a2d}
-.verdict-word{font-family:Archivo,Manrope,sans-serif;font-size:clamp(38px,7vw,54px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
+.verdict-word{font-family:Archivo,Manrope,sans-serif;font-size:clamp(42px,7vw,58px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
 .verdict.green .verdict-word{color:#5eead4}.verdict.amber .verdict-word{color:#fcd34d}.verdict.red .verdict-word{color:#ff7a5c}
-.verdict-why{font-size:15px;line-height:1.55;color:#e8edf2;margin-top:8px}
-.offer-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.verdict-permile{font-family:Archivo,Manrope,sans-serif;font-size:clamp(34px,6vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1;margin-top:12px;color:#fff}
+.verdict-permile small{font-size:17px;font-weight:800;color:#c3ccd5;letter-spacing:0}
+.verdict-needs{font-size:17px;font-weight:800;line-height:1.45;color:#fff;margin-top:12px}
+.verdict-why{font-size:15px;line-height:1.55;color:#e8edf2;margin-top:6px}
+.offer-equation{font-size:14px;color:#c3ccd5;margin-top:12px;line-height:1.55}
+/* Pre-dash rule */
+.rule-card{margin-top:16px;background:#fff;color:#13171c;border-radius:16px;padding:20px}
+.rule-card h3{font-size:20px;text-transform:uppercase}
+.rule-card h3 span{color:#e81a00}
+.rule-intro{color:#5b6572;font-size:14.5px;line-height:1.55;margin-top:6px;max-width:640px}
+.rule-floor{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rule-floor label{font-weight:800;font-size:15px}
+.floor-stepper{display:flex;align-items:stretch;gap:0;border:1.5px solid #dde1e6;border-radius:999px;overflow:hidden;background:#f2f3f5}
+.floor-stepper button{width:52px;min-height:52px;border:0;background:transparent;font-size:24px;font-weight:800;cursor:pointer;color:#13171c}
+.floor-stepper button:active{background:#ff3008;color:#fff}
+.floor-stepper input{width:92px;border:0;background:#fff;color:#13171c;text-align:center;font-family:Archivo,Manrope,sans-serif;font-size:21px;font-weight:800;outline:none;padding:8px 4px}
+.rule-floor .floor-note{font-size:13px;color:#5b6572;font-weight:600}
+.rule-sentence{font-size:19px;font-weight:800;line-height:1.5;margin-top:16px}
+.rule-sentence b{color:#e81a00}
+.rule-examples{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:760px){.rule-examples{grid-template-columns:repeat(4,1fr)}}
+.rule-example{background:#f2f3f5;border:1px solid #dde1e6;border-radius:12px;padding:12px 14px}
+.rule-example span{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;color:#5b6572}
+.rule-example b{display:block;font-family:Archivo,Manrope,sans-serif;font-size:24px;margin-top:3px;letter-spacing:-.02em}
+.rule-example em{font-style:normal;font-size:13px;color:#5b6572;font-weight:700}
+/* Collapsed detail */
+.offer-details{margin-top:16px;border-top:1px dashed rgba(255,255,255,.28);padding-top:6px}
+.offer-details summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center;color:#e8edf2;font-size:15.5px}
+.offer-details summary span{color:#9aa6b2;font-weight:600}
+.detail-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media(min-width:920px){.detail-inputs{grid-template-columns:repeat(4,1fr)}}
+.offer-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.offer-field label{font-size:13px;font-weight:800;color:#e8edf2}
+.offer-field label span{color:#9aa6b2;font-weight:600}
+.offer-field input{width:100%;min-height:56px;border:1.5px solid rgba(255,255,255,.28);background:#232a33;color:#fff;border-radius:14px;padding:10px 14px;font-size:20px;font-weight:800;outline:none}
+.offer-field input::placeholder{color:#7d8894;font-weight:600}
+.offer-field input:focus{border-color:#ff4a2d;box-shadow:0 0 0 3px rgba(255,48,8,.28)}
+.offer-presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.offer-presets span{font-size:13px;font-weight:800;color:#9aa6b2}
+.offer-presets button{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.offer-presets button:active{background:#ff3008;border-color:#ff3008}
+.detail-verdict{margin-top:16px;border-radius:14px;padding:16px 18px;background:#232a33;border:1.5px solid rgba(255,255,255,.2)}
+.detail-verdict.green{background:#0b3d37;border-color:#2dd4bf}
+.detail-verdict.amber{background:#3d2e08;border-color:#fbbf24}
+.detail-verdict.red{background:#420f08;border-color:#ff4a2d}
+.detail-verdict b{font-family:Archivo,Manrope,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:-.01em}
+.detail-verdict.green b{color:#5eead4}.detail-verdict.amber b{color:#fcd34d}.detail-verdict.red b{color:#ff7a5c}
+.detail-verdict p{font-size:14.5px;line-height:1.55;color:#e8edf2;margin-top:4px}
+.offer-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:920px){.offer-nums{grid-template-columns:repeat(4,1fr)}}
 .offer-num{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px}
 .offer-num label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#9aa6b2}
 .offer-num b{display:block;font-family:Archivo,Manrope,sans-serif;font-size:26px;margin-top:4px;letter-spacing:-.02em}
 .offer-num span{font-size:12.5px;color:#c3ccd5}
-.offer-equation{font-size:14px;color:#c3ccd5;margin-top:14px;line-height:1.55}
-.offer-floors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.25)}
-.offer-floors .offer-field input{min-height:52px;font-size:18px}
-.offer-clear{width:100%;margin-top:14px;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-size:15px}
 @media print{.hero-actions,.toolbar,.no-print{display:none!important}body{background:#fff}.card,.stat,.entry{break-inside:avoid}}
 </style>
 </head>
@@ -253,58 +299,93 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
 </header>
 
 <main class="wrap">
+  <!-- Offer check: the 5-second version -->
+  <section class="offer-card" id="offer" aria-label="Offer check — take it or pass">
+    <div class="offer-head">
+      <div>
+        <h2>Take it or pass<span>?</span></h2>
+        <p>Two numbers off the offer screen — pay (tips included) and miles. That's it. The verdict updates as you type, no button to tap. And if there's not even time for that, set your rule below before you start and decide right in the Dasher app.</p>
+      </div>
+      <div class="pill"><i></i> 5-second check</div>
+    </div>
+
+    <div class="offer-main">
+      <div class="quick-inputs">
+        <div class="quick-field">
+          <label for="oPay">Pay shown</label>
+          <div class="quick-wrap"><span class="unit pre" aria-hidden="true">$</span><input id="oPay" type="number" inputmode="decimal" min="0" step="0.25" placeholder="7.00" autocomplete="off" enterkeyhint="next"></div>
+        </div>
+        <div class="quick-field">
+          <label for="oShown">Miles shown</label>
+          <div class="quick-wrap"><input id="oShown" type="number" inputmode="decimal" min="0" step="0.1" placeholder="5" autocomplete="off" enterkeyhint="done"><span class="unit post" aria-hidden="true">mi</span></div>
+        </div>
+      </div>
+
+      <div class="verdict" id="oVerdict" aria-live="polite">
+        <div class="verdict-word" id="oVerdictWord">Enter an offer</div>
+        <div class="verdict-permile" id="oPerMileBig">— <small>per mile shown</small></div>
+        <p class="verdict-needs" id="oNeeds"></p>
+        <p class="verdict-why" id="oVerdictWhy">Type the pay and miles from the offer screen. You'll get the answer before the timer runs out.</p>
+      </div>
+
+      <button class="offer-clear" id="oClear" type="button">Clear for the next offer</button>
+    </div>
+
+    <!-- Pre-dash rule -->
+    <div class="rule-card" aria-label="Your pre-dash rule">
+      <h3>Set your rule before you start<span>.</span></h3>
+      <p class="rule-intro">This is the real 5-second version: pick your floor once, memorize your minimums, and you never have to open Dash Log during an offer. In the Dasher app you just ask — is the pay bigger than the miles?</p>
+      <div class="rule-floor">
+        <label for="oFloorMile">My floor</label>
+        <div class="floor-stepper">
+          <button type="button" data-floor-step="-0.10" aria-label="Lower floor by 10 cents">−</button>
+          <input id="oFloorMile" type="number" inputmode="decimal" min="0.25" max="3" step="0.05" value="1.00" autocomplete="off" aria-label="Your floor in dollars per mile">
+          <button type="button" data-floor-step="0.10" aria-label="Raise floor by 10 cents">+</button>
+        </div>
+        <span class="floor-note">dollars per mile · saved on this device</span>
+      </div>
+      <p class="rule-sentence" id="oRuleSentence"></p>
+      <div class="rule-examples" id="oRuleExamples" aria-label="Minimum pay at your floor"></div>
+      <p class="rule-intro" style="margin-top:12px">Those minimums are the whole system: a 7-mile offer needs to pay at least the number above it, or it's a pass. Within 15% under your floor reads as “Maybe” — take those only if they land you somewhere busy or the night is slow.</p>
+    </div>
+
+    <!-- Detail, never required -->
+    <details class="offer-details" id="oDetails">
+      <summary>More detail <span>— after / learning zones</span></summary>
+      <p class="offer-equation" style="margin-top:4px">Never required during a live offer. Use this at home to see what pickup miles, deadhead back, and time do to an offer — that's where bad zones hide.</p>
+      <div class="detail-inputs">
+        <div class="offer-field"><label for="oPickup">Miles to pickup</label><input id="oPickup" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1" autocomplete="off"></div>
+        <div class="offer-field"><label for="oReturn">Return / deadhead mi <span>— back to busy</span></label><input id="oReturn" type="number" inputmode="decimal" min="0" step="0.1" placeholder="3" autocomplete="off"></div>
+        <div class="offer-field"><label for="oMinutes">Est. minutes <span>— door to door</span></label><input id="oMinutes" type="number" inputmode="numeric" min="0" step="1" placeholder="24" autocomplete="off"></div>
+        <div class="offer-field"><label for="oFloorHour">Your floor — $ / hour</label><input id="oFloorHour" type="number" inputmode="decimal" min="0" step="1" value="20" autocomplete="off"></div>
+      </div>
+      <div class="offer-presets" aria-label="Quick return miles">
+        <span>Return mi:</span>
+        <button type="button" data-return="0">0 — stays busy</button>
+        <button type="button" data-return="2">2</button>
+        <button type="button" data-return="3">3</button>
+        <button type="button" data-return="5">5 — out in the sticks</button>
+      </div>
+      <div class="detail-verdict" id="oDetailVerdict" aria-live="polite">
+        <b id="oDetailWord">The honest total</b>
+        <p id="oDetailWhy">Enter an offer above, then add pickup, return, and minutes to see what it really pays once every mile and minute counts.</p>
+      </div>
+      <div class="offer-nums">
+        <div class="offer-num"><label>Total miles</label><b id="oTotalMiles">—</b><span id="oMilesBreakdown">shown + pickup + return</span></div>
+        <div class="offer-num"><label>$ / total mile</label><b id="oPerMile">—</b><span id="oPerMileSub">your floor: $1.00</span></div>
+        <div class="offer-num"><label>$ / hour</label><b id="oPerHour">—</b><span id="oPerHourSub">your floor: $20.00</span></div>
+        <div class="offer-num"><label>$ / minute</label><b id="oPerMinute">—</b><span>every minute counts</span></div>
+      </div>
+      <p class="offer-equation" id="oEquation"></p>
+    </details>
+  </section>
+
   <!-- Stats -->
-  <section class="stats" aria-label="Your totals">
+  <section class="stats" style="margin-top:16px" aria-label="Your totals">
     <div class="stat red"><label>Total earned</label><b id="statEarned">$0.00</b><span id="statEarnedSub">0 dashes logged</span></div>
     <div class="stat"><label>Miles driven</label><b id="statMiles">0</b><span id="statMilesSub">Log miles for taxes</span></div>
     <div class="stat green"><label>Net after expenses</label><b id="statNet">$0.00</b><span id="statNetSub">Before mileage deduction</span></div>
     <div class="stat"><label>Real $ / hour</label><b id="statHourly">$0.00</b><span id="statHourlySub">— per mile</span></div>
-  </section>
-
-  <!-- Offer check -->
-  <section class="offer-card" id="offer" aria-label="Offer accept or decline calculator">
-    <div class="offer-head">
-      <div>
-        <h2>Take it or pass<span>?</span></h2>
-        <p>An offer just popped up? Punch in the pay and miles — including getting to the restaurant and getting back — and get a straight answer before the timer runs out.</p>
-      </div>
-      <div class="pill"><i></i> 10-second check</div>
-    </div>
-    <div class="offer-grid">
-      <div>
-        <div class="offer-inputs">
-          <div class="offer-field full"><label for="oPay">Offer pay ($) <span>— total shown, tips included</span></label><input id="oPay" type="number" inputmode="decimal" min="0" step="0.25" placeholder="e.g. 8.00" autocomplete="off"></div>
-          <div class="offer-field"><label for="oShown">Miles shown</label><input id="oShown" type="number" inputmode="decimal" min="0" step="0.1" placeholder="4" autocomplete="off"></div>
-          <div class="offer-field"><label for="oPickup">Miles to pickup</label><input id="oPickup" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1" autocomplete="off"></div>
-          <div class="offer-field"><label for="oReturn">Return / deadhead mi <span>— back to a busy area</span></label><input id="oReturn" type="number" inputmode="decimal" min="0" step="0.1" placeholder="3" autocomplete="off"></div>
-          <div class="offer-field"><label for="oMinutes">Est. minutes <span>— door to door</span></label><input id="oMinutes" type="number" inputmode="numeric" min="0" step="1" placeholder="24" autocomplete="off"></div>
-          <div class="offer-presets" aria-label="Quick return miles">
-            <span>Return mi:</span>
-            <button type="button" data-return="0">0 — stays busy</button>
-            <button type="button" data-return="2">2</button>
-            <button type="button" data-return="3">3</button>
-            <button type="button" data-return="5">5 — out in the sticks</button>
-          </div>
-        </div>
-        <div class="offer-floors">
-          <div class="offer-field"><label for="oFloorMile">Your floor — $ / total mile</label><input id="oFloorMile" type="number" inputmode="decimal" min="0" step="0.05" value="1.00" autocomplete="off"></div>
-          <div class="offer-field"><label for="oFloorHour">Your floor — $ / hour</label><input id="oFloorHour" type="number" inputmode="decimal" min="0" step="1" value="20" autocomplete="off"></div>
-        </div>
-        <p class="offer-equation">Floors are yours to set — $1.00 per total mile and $20/hour are just starting points. They're saved on this device, so your line stays put between dashes.</p>
-        <button class="offer-clear" id="oClear" type="button">Clear for the next offer</button>
-      </div>
-      <div class="verdict" id="oVerdict" aria-live="polite">
-        <div class="verdict-word" id="oVerdictWord">Enter an offer</div>
-        <p class="verdict-why" id="oVerdictWhy">Pay + miles shown is enough to start. Add pickup, return, and minutes for the honest number — that's where bad offers hide.</p>
-        <div class="offer-nums">
-          <div class="offer-num"><label>Total miles</label><b id="oTotalMiles">—</b><span id="oMilesBreakdown">shown + pickup + return</span></div>
-          <div class="offer-num"><label>$ / total mile</label><b id="oPerMile">—</b><span id="oPerMileSub">your floor: $1.00</span></div>
-          <div class="offer-num"><label>$ / hour</label><b id="oPerHour">—</b><span id="oPerHourSub">your floor: $20.00</span></div>
-          <div class="offer-num"><label>$ / minute</label><b id="oPerMinute">—</b><span>every minute counts</span></div>
-        </div>
-        <p class="offer-equation" id="oEquation"></p>
-      </div>
-    </div>
   </section>
 
   <div class="toolbar">
@@ -960,17 +1041,68 @@ function loadOfferFloors(){
     if(f && Number(f.perHour) > 0) $('oFloorHour').value = Number(f.perHour);
   }catch(err){}
 }
+function verdictFor(ratio){
+  // Green at/over the floor, amber within 15% under it, red below that.
+  if(ratio >= 1) return 'green';
+  if(ratio >= 0.85) return 'amber';
+  return 'red';
+}
+function renderRule(floorMile){
+  var sentence = $('oRuleSentence');
+  if(sentence){
+    var examplePay = floorMile * 7;
+    sentence.innerHTML = 'My rule: <b>pay must beat miles × ' + money(floorMile) + '</b>. ' +
+      money(examplePay) + ' for 5 miles = take. ' + money(examplePay) + ' for 9 miles = pass.';
+  }
+  var box = $('oRuleExamples');
+  if(box){
+    box.innerHTML = [3, 5, 7, 10].map(function(mi){
+      return '<div class="rule-example"><span>' + mi + ' miles</span><b>' + money(floorMile * mi) + '+</b><em>minimum to take it</em></div>';
+    }).join('');
+  }
+}
 function calcOffer(){
   var pay = offerVal('oPay'), shown = offerVal('oShown'), pickup = offerVal('oPickup'), ret = offerVal('oReturn'), mins = offerVal('oMinutes');
   var floorMile = offerVal('oFloorMile') || 1, floorHour = offerVal('oFloorHour') || 20;
-  var totalMiles = shown + pickup + ret;
+  renderRule(floorMile);
+
+  /* ---- 5-second verdict: pay vs miles shown only ---- */
   var box = $('oVerdict'), word = $('oVerdictWord'), why = $('oVerdictWhy');
-  $('oPerMileSub').textContent = 'your floor: ' + money(floorMile);
-  $('oPerHourSub').textContent = 'your floor: ' + money(floorHour);
-  if(pay <= 0 || totalMiles <= 0){
+  var needs = floorMile * shown;
+  $('oNeeds').textContent = shown > 0
+    ? 'Needs ' + money(needs) + ' to hit your ' + money(floorMile) + '/mi floor.'
+    : '';
+  if(pay <= 0 || shown <= 0){
     box.className = 'verdict';
     word.textContent = 'Enter an offer';
-    why.textContent = 'Pay + miles shown is enough to start. Add pickup, return, and minutes for the honest number — that\'s where bad offers hide.';
+    $('oPerMileBig').innerHTML = '— <small>per mile shown</small>';
+    why.textContent = shown > 0
+      ? 'Now the pay — anything at ' + money(needs) + ' or over is a take.'
+      : 'Type the pay and miles from the offer screen. You\'ll get the answer before the timer runs out.';
+  } else {
+    var perMileShown = pay / shown;
+    var band = verdictFor(perMileShown / floorMile);
+    $('oPerMileBig').innerHTML = money(perMileShown) + ' <small>per mile shown</small>';
+    if(band === 'green'){
+      box.className = 'verdict green'; word.textContent = 'Take it ✓';
+      why.textContent = 'Beats your floor by ' + money(pay - needs) + '. Accept it before the timer runs out.';
+    } else if(band === 'amber'){
+      box.className = 'verdict amber'; word.textContent = 'Maybe…';
+      why.textContent = 'Only ' + money(needs - pay) + ' short of your floor. Take it if it lands you somewhere busy or the night is slow — pass if better offers are coming.';
+    } else {
+      box.className = 'verdict red'; word.textContent = 'Pass ✕';
+      why.textContent = money(needs - pay) + ' short of your floor. Decline and wait for the next one.';
+    }
+  }
+
+  /* ---- Detail: every mile and minute, for after / learning zones ---- */
+  var totalMiles = shown + pickup + ret;
+  $('oPerMileSub').textContent = 'your floor: ' + money(floorMile);
+  $('oPerHourSub').textContent = 'your floor: ' + money(floorHour);
+  var dBox = $('oDetailVerdict'), dWord = $('oDetailWord'), dWhy = $('oDetailWhy');
+  if(pay <= 0 || totalMiles <= 0){
+    dBox.className = 'detail-verdict'; dWord.textContent = 'The honest total';
+    dWhy.textContent = 'Enter an offer above, then add pickup, return, and minutes to see what it really pays once every mile and minute counts.';
     $('oTotalMiles').textContent = totalMiles > 0 ? num(totalMiles) : '—';
     $('oMilesBreakdown').textContent = totalMiles > 0 ? num(shown) + ' shown + ' + num(pickup) + ' pickup + ' + num(ret) + ' return' : 'shown + pickup + return';
     $('oPerMile').textContent = '—'; $('oPerHour').textContent = '—'; $('oPerMinute').textContent = '—';
@@ -988,21 +1120,30 @@ function calcOffer(){
   var ratio = perMile / floorMile;
   if(mins > 0) ratio = Math.min(ratio, perHour / floorHour);
   var needForMileFloor = floorMile * totalMiles;
-  if(ratio >= 1){
-    box.className = 'verdict green'; word.textContent = 'Take it ✓';
-    why.textContent = 'Clears your ' + money(floorMile) + '/mile floor' + (mins > 0 ? ' and your ' + money(floorHour) + '/hour floor' : '') + ' — even counting pickup and return miles. Go.';
-  } else if(ratio >= 0.8){
-    box.className = 'verdict amber'; word.textContent = 'Maybe…';
-    why.textContent = 'Close to your line, not over it. It would take ' + money(needForMileFloor) + ' to hit ' + money(floorMile) + '/total-mile on ' + num(totalMiles) + ' miles. Take it if it lands you somewhere busy or the night is slow — pass if better offers are coming.';
+  var dBand = verdictFor(ratio);
+  if(dBand === 'green'){
+    dBox.className = 'detail-verdict green'; dWord.textContent = 'Still a take ✓';
+    dWhy.textContent = 'Clears your ' + money(floorMile) + '/mile floor' + (mins > 0 ? ' and your ' + money(floorHour) + '/hour floor' : '') + ' — even counting pickup and return miles.';
+  } else if(dBand === 'amber'){
+    dBox.className = 'detail-verdict amber'; dWord.textContent = 'Closer than it looked…';
+    dWhy.textContent = 'Counting every mile, it would take ' + money(needForMileFloor) + ' to hit ' + money(floorMile) + '/total-mile on ' + num(totalMiles) + ' miles. The shown miles flattered it.';
   } else {
-    box.className = 'verdict red'; word.textContent = 'Pass ✕';
-    why.textContent = 'Well under your line. This would need to pay ' + money(needForMileFloor) + ' to hit ' + money(floorMile) + '/total-mile — it\'s short by ' + money(needForMileFloor - pay) + '. Decline and wait for the next one.';
+    dBox.className = 'detail-verdict red'; dWord.textContent = 'A pass, honestly ✕';
+    dWhy.textContent = 'Counting every mile, this would need to pay ' + money(needForMileFloor) + ' to hit ' + money(floorMile) + '/total-mile — it\'s short by ' + money(needForMileFloor - pay) + '. This is the kind of offer to decline next time.';
   }
   var rate = rateForDate(todayISO());
   $('oEquation').textContent = money(pay) + ' ÷ ' + num(totalMiles) + ' total miles = ' + money(perMile) + '/mile' + (mins > 0 ? ' · ' + money(pay) + ' in ' + num(mins) + ' min = ' + money(perMinute) + '/min (' + money(perHour) + '/hr)' : ' · add minutes for the $/hour') + '. Those ' + num(totalMiles) + ' miles are also a ' + money(totalMiles * rate) + ' mileage deduction at the ' + money(rate) + '/mile IRS rate.';
 }
 ['oPay','oShown','oPickup','oReturn','oMinutes'].forEach(function(id){ if($(id)) $(id).addEventListener('input', calcOffer); });
 ['oFloorMile','oFloorHour'].forEach(function(id){ if($(id)) $(id).addEventListener('input', function(){ saveOfferFloors(); calcOffer(); }); });
+var floorStepBtns = document.querySelectorAll('[data-floor-step]');
+for(var fs = 0; fs < floorStepBtns.length; fs++){ floorStepBtns[fs].addEventListener('click', function(){
+  var input = $('oFloorMile');
+  var next = (parseFloat(input.value) || 1) + parseFloat(this.getAttribute('data-floor-step'));
+  next = Math.min(3, Math.max(0.25, Math.round(next * 100) / 100));
+  input.value = next.toFixed(2);
+  saveOfferFloors(); calcOffer();
+}); }
 var returnBtns = document.querySelectorAll('[data-return]');
 for(var r = 0; r < returnBtns.length; r++){ returnBtns[r].addEventListener('click', function(){ $('oReturn').value = this.getAttribute('data-return'); calcOffer(); }); }
 if($('oClear')) $('oClear').addEventListener('click', function(){
