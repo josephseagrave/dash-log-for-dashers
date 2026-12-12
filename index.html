@@ -182,6 +182,42 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
   .install-hide{display:none!important}
   .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
 }
+/* ---- Offer check ---- */
+.offer-card{background:#13171c;color:#fff;border-radius:var(--radius);padding:22px;margin-top:22px}
+.offer-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.offer-head h2{font-size:30px;text-transform:uppercase;color:#fff}
+.offer-head h2 span{color:#ff4a2d}
+.offer-head p{color:#c3ccd5;font-size:15px;line-height:1.55;margin-top:6px;max-width:560px}
+.offer-grid{display:grid;gap:16px;margin-top:18px}
+@media(min-width:920px){.offer-grid{grid-template-columns:1.15fr .85fr;align-items:stretch}}
+.offer-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.offer-field{display:flex;flex-direction:column;gap:6px}
+.offer-field.full{grid-column:1/-1}
+.offer-field label{font-size:13px;font-weight:800;color:#e8edf2}
+.offer-field label span{color:#9aa6b2;font-weight:600}
+.offer-field input{width:100%;min-height:58px;border:1.5px solid rgba(255,255,255,.28);background:#232a33;color:#fff;border-radius:14px;padding:10px 14px;font-size:21px;font-weight:800;outline:none}
+.offer-field input::placeholder{color:#7d8894;font-weight:600}
+.offer-field input:focus{border-color:#ff4a2d;box-shadow:0 0 0 3px rgba(255,48,8,.28)}
+.offer-presets{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;align-items:center}
+.offer-presets span{font-size:13px;font-weight:800;color:#9aa6b2}
+.offer-presets button{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:transparent;color:#fff;font-weight:800;cursor:pointer}
+.offer-presets button:active{background:#ff3008;border-color:#ff3008}
+.verdict{border-radius:16px;padding:20px;background:#232a33;border:1.5px solid rgba(255,255,255,.2);display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.verdict.green{background:#0b3d37;border-color:#2dd4bf}
+.verdict.amber{background:#3d2e08;border-color:#fbbf24}
+.verdict.red{background:#420f08;border-color:#ff4a2d}
+.verdict-word{font-family:Archivo,Manrope,sans-serif;font-size:clamp(38px,7vw,54px);font-weight:900;line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
+.verdict.green .verdict-word{color:#5eead4}.verdict.amber .verdict-word{color:#fcd34d}.verdict.red .verdict-word{color:#ff7a5c}
+.verdict-why{font-size:15px;line-height:1.55;color:#e8edf2;margin-top:8px}
+.offer-nums{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.offer-num{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px}
+.offer-num label{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:#9aa6b2}
+.offer-num b{display:block;font-family:Archivo,Manrope,sans-serif;font-size:26px;margin-top:4px;letter-spacing:-.02em}
+.offer-num span{font-size:12.5px;color:#c3ccd5}
+.offer-equation{font-size:14px;color:#c3ccd5;margin-top:14px;line-height:1.55}
+.offer-floors{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.25)}
+.offer-floors .offer-field input{min-height:52px;font-size:18px}
+.offer-clear{width:100%;margin-top:14px;min-height:52px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;cursor:pointer;font-size:15px}
 @media print{.hero-actions,.toolbar,.no-print{display:none!important}body{background:#fff}.card,.stat,.entry{break-inside:avoid}}
 </style>
 </head>
@@ -196,7 +232,8 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
       <h1>Dash<br>Log<span>.</span></h1>
       <p class="hero-sub">Log a dash in 20 seconds — miles, pay, tips, and gas — and instantly see what you actually made per mile, per hour, and after expenses.</p>
       <div class="hero-actions">
-        <a class="btn btn-red" href="#log">Start logging ↓</a>
+        <a class="btn btn-red" href="#offer">Check an offer ⚡</a>
+        <a class="btn btn-white" href="#log">Start logging ↓</a>
         <button class="btn btn-white" id="demoBtn" type="button">Try a sample dash</button>
         <a class="btn btn-hero-outline install-hide" href="#install">Add to home screen</a>
       </div>
@@ -207,7 +244,7 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
       <strong>Every mile is a deduction —<br>if you wrote it down.</strong>
       <p>DoorDash pay alone doesn't tell the story. When you track miles + expenses together, you see your real hourly rate and you have the log the IRS wants at tax time.</p>
       <div style="display:flex;gap:16px;margin-top:14px;border-top:1px solid #eee;padding-top:12px">
-        <div><b style="font-size:20px">$0.70</b><div style="font-size:12px;color:#666">2025 IRS / mile*</div></div>
+        <div><b style="font-size:20px">$0.76</b><div style="font-size:12px;color:#666">2026 IRS / mile*</div></div>
         <div><b style="font-size:20px">Jan 31</b><div style="font-size:12px;color:#666">1099-NEC arrives by</div></div>
         <div><b style="font-size:20px">$2,000</b><div style="font-size:12px;color:#666">2026 NEC threshold</div></div>
       </div>
@@ -222,6 +259,52 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
     <div class="stat"><label>Miles driven</label><b id="statMiles">0</b><span id="statMilesSub">Log miles for taxes</span></div>
     <div class="stat green"><label>Net after expenses</label><b id="statNet">$0.00</b><span id="statNetSub">Before mileage deduction</span></div>
     <div class="stat"><label>Real $ / hour</label><b id="statHourly">$0.00</b><span id="statHourlySub">— per mile</span></div>
+  </section>
+
+  <!-- Offer check -->
+  <section class="offer-card" id="offer" aria-label="Offer accept or decline calculator">
+    <div class="offer-head">
+      <div>
+        <h2>Take it or pass<span>?</span></h2>
+        <p>An offer just popped up? Punch in the pay and miles — including getting to the restaurant and getting back — and get a straight answer before the timer runs out.</p>
+      </div>
+      <div class="pill"><i></i> 10-second check</div>
+    </div>
+    <div class="offer-grid">
+      <div>
+        <div class="offer-inputs">
+          <div class="offer-field full"><label for="oPay">Offer pay ($) <span>— total shown, tips included</span></label><input id="oPay" type="number" inputmode="decimal" min="0" step="0.25" placeholder="e.g. 8.00" autocomplete="off"></div>
+          <div class="offer-field"><label for="oShown">Miles shown</label><input id="oShown" type="number" inputmode="decimal" min="0" step="0.1" placeholder="4" autocomplete="off"></div>
+          <div class="offer-field"><label for="oPickup">Miles to pickup</label><input id="oPickup" type="number" inputmode="decimal" min="0" step="0.1" placeholder="1" autocomplete="off"></div>
+          <div class="offer-field"><label for="oReturn">Return / deadhead mi <span>— back to a busy area</span></label><input id="oReturn" type="number" inputmode="decimal" min="0" step="0.1" placeholder="3" autocomplete="off"></div>
+          <div class="offer-field"><label for="oMinutes">Est. minutes <span>— door to door</span></label><input id="oMinutes" type="number" inputmode="numeric" min="0" step="1" placeholder="24" autocomplete="off"></div>
+          <div class="offer-presets" aria-label="Quick return miles">
+            <span>Return mi:</span>
+            <button type="button" data-return="0">0 — stays busy</button>
+            <button type="button" data-return="2">2</button>
+            <button type="button" data-return="3">3</button>
+            <button type="button" data-return="5">5 — out in the sticks</button>
+          </div>
+        </div>
+        <div class="offer-floors">
+          <div class="offer-field"><label for="oFloorMile">Your floor — $ / total mile</label><input id="oFloorMile" type="number" inputmode="decimal" min="0" step="0.05" value="1.00" autocomplete="off"></div>
+          <div class="offer-field"><label for="oFloorHour">Your floor — $ / hour</label><input id="oFloorHour" type="number" inputmode="decimal" min="0" step="1" value="20" autocomplete="off"></div>
+        </div>
+        <p class="offer-equation">Floors are yours to set — $1.00 per total mile and $20/hour are just starting points. They're saved on this device, so your line stays put between dashes.</p>
+        <button class="offer-clear" id="oClear" type="button">Clear for the next offer</button>
+      </div>
+      <div class="verdict" id="oVerdict" aria-live="polite">
+        <div class="verdict-word" id="oVerdictWord">Enter an offer</div>
+        <p class="verdict-why" id="oVerdictWhy">Pay + miles shown is enough to start. Add pickup, return, and minutes for the honest number — that's where bad offers hide.</p>
+        <div class="offer-nums">
+          <div class="offer-num"><label>Total miles</label><b id="oTotalMiles">—</b><span id="oMilesBreakdown">shown + pickup + return</span></div>
+          <div class="offer-num"><label>$ / total mile</label><b id="oPerMile">—</b><span id="oPerMileSub">your floor: $1.00</span></div>
+          <div class="offer-num"><label>$ / hour</label><b id="oPerHour">—</b><span id="oPerHourSub">your floor: $20.00</span></div>
+          <div class="offer-num"><label>$ / minute</label><b id="oPerMinute">—</b><span>every minute counts</span></div>
+        </div>
+        <p class="offer-equation" id="oEquation"></p>
+      </div>
+    </div>
   </section>
 
   <div class="toolbar">
@@ -280,7 +363,14 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
         <div style="margin-top:8px">
           <div class="kv"><span>Mileage deduction</span><b id="taxDeduction">$0.00</b></div>
           <div class="kv"><span>Estimated taxable profit<br><span style="color:var(--muted);font-weight:600;font-size:12px">Gross − expenses − deduction</span></span><b id="taxNet">$0.00</b></div>
-          <div class="kv"><span>IRS rate used</span><b><input id="irsRate" type="number" step="0.01" min="0" value="0.70" style="width:72px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"> / mi</b></div>
+          <div style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface2)">
+            <div style="font-size:12px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;color:var(--muted)">IRS mileage rate — by dash date</div>
+            <div class="kv" style="padding:8px 0 6px;border-bottom:1px solid var(--line)"><span>Jan–Jun 2026 · $0.725 / mi</span><b id="rateH1">0 mi · $0.00</b></div>
+            <div class="kv" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>Jul–Dec 2026 · $0.76 / mi</span><b id="rateH2">0 mi · $0.00</b></div>
+            <div class="kv" id="rate2025Row" style="padding:6px 0;border-bottom:1px solid var(--line);display:none"><span>2025 &amp; earlier · $0.70 / mi</span><b id="rate2025">0 mi · $0.00</b></div>
+            <div class="kv" id="rate2027Row" style="padding:6px 0;display:none"><span>2027+ · $0.76 / mi *</span><b id="rate2027">0 mi · $0.00</b></div>
+            <p class="sub" style="margin-top:8px;font-size:12.5px;line-height:1.5">Applied automatically from each dash's date — no rate to set. *2027 rate not announced yet, so $0.76/mi is used for 2027+ dashes until the IRS publishes it.</p>
+          </div>
         </div>
 
         <div class="tax-jar" aria-label="Tax jar">
@@ -344,7 +434,7 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
       <label class="btn btn-outline no-print" for="restoreFile" style="cursor:pointer">Restore from a backup file</label>
       <input type="file" id="restoreFile" accept="application/json,.json" hidden>
     </div>
-    <p class="sub" id="backupStatus" role="status" style="margin-top:12px">How it works: “Download backup file for Drive” creates one small file with your whole log — every dash, plus your tax rate and goal — then opens your Google Drive so you can upload it there. Switching phones? On the new phone, download that file from your Drive and tap “Restore from a backup file” here.</p>
+    <p class="sub" id="backupStatus" role="status" style="margin-top:12px">How it works: “Download backup file for Drive” creates one small file with your whole log — every dash, plus your tax jar setting and goal — then opens your Google Drive so you can upload it there. Switching phones? On the new phone, download that file from your Drive and tap “Restore from a backup file” here.</p>
     <div class="restore-bar" id="restoreBar">
       <p id="restoreText" style="font-size:14px;line-height:1.5"></p>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
@@ -417,7 +507,7 @@ html.standalone .hero{padding-top:calc(34px + env(safe-area-inset-top,0px))}
   </section>
 
   <footer>
-    <p>* Mileage rate shown is the IRS standard mileage rate for 2025 ($0.70/mile), editable above if the rate changes or you use a different figure. Dash Log is an independent tool for drivers and isn't affiliated with DoorDash. Entries are saved on this device in your browser, so they're still here when you close and reopen the page. They don't sync to other devices — use the backup above to keep a copy in your own Google Drive and restore it on another device, or download the CSV. Tax snapshot is an estimate for planning, not tax advice.</p>
+    <p>* Mileage deduction uses the IRS standard mileage rate for each dash's own date: $0.70/mile for 2025 dashes, $0.725/mile for dashes from Jan 1–Jun 30, 2026 (IRS Notice 2026-10), and $0.76/mile for dashes from Jul 1–Dec 31, 2026 (IRS Announcement 2026-11). For 2027 and later dashes, $0.76/mile is used as a placeholder — the 2027 rate has not been announced yet. Dash Log is an independent tool for drivers and isn't affiliated with DoorDash. Entries are saved on this device in your browser, so they're still here when you close and reopen the page. They don't sync to other devices — use the backup above to keep a copy in your own Google Drive and restore it on another device, or download the CSV. Tax snapshot is an estimate for planning, not tax advice.</p>
     <p style="margin-top:8px">Built from a real dasher's log — miles, pay, tips, and expenses, with the math done for you. Share this page with any dasher who still does taxes from screenshots.</p>
   </footer>
 </main>
@@ -457,6 +547,16 @@ function todayISO(){var d=new Date(); return d.getFullYear()+'-'+String(d.getMon
 $('fDate').value = todayISO();
 
 function entryTotal(e){return e.base+e.tips+e.bonus}
+function rateForDate(dateStr){
+  if(!dateStr) return 0.70;
+  var y=parseInt(String(dateStr).slice(0,4),10);
+  var m=parseInt(String(dateStr).slice(5,7),10);
+  if(isNaN(y)) return 0.70;
+  if(y<2026) return 0.70;
+  if(y===2026) return (m>=1 && m<=6) ? 0.725 : 0.76;
+  return 0.76;
+}
+function deductionForEntry(e){return (Number(e.miles)||0)*rateForDate(e.date)}
 function inFilter(e){
   if(filter==='all') return true;
   var d=new Date(e.date+'T12:00:00'); var now=new Date();
@@ -486,16 +586,31 @@ function recalc(){
   $('statEarned').textContent=money(gross);
   $('statEarnedSub').textContent=filtered.length+(filtered.length===1?' dash':' dashes')+' · '+del+' deliveries';
   $('statMiles').textContent=num(miles);
-  $('statMilesSub').textContent=miles>0? money(miles*parseFloat($('irsRate').value||0.7))+' in mileage deduction':'Log miles for taxes';
+  var filteredDeduction=filtered.reduce(function(s,e){return s+deductionForEntry(e)},0);
+  $('statMilesSub').textContent=miles>0? money(filteredDeduction)+' in mileage deduction':'Log miles for taxes';
   $('statNet').textContent=money(net);
   $('statHourly').textContent=money(hourly);
   $('statHourlySub').textContent=miles>0? money(perMile)+' per mile (gross)':'— per mile';
 
-  var rate=parseFloat($('irsRate').value||0.7);
   var allGross=entries.reduce(function(s,e){return s+entryTotal(e)},0);
   var allMiles=entries.reduce(function(s,e){return s+e.miles},0);
   var allExp=entries.reduce(function(s,e){return s+e.expenses},0);
-  var deduction=allMiles*rate;
+  var deduction=entries.reduce(function(s,e){return s+deductionForEntry(e)},0);
+  // Breakdown by rate period
+  var milesH1=0,milesH2=0,miles2025=0,miles2027=0;
+  entries.forEach(function(e){
+    var y=parseInt(String(e.date).slice(0,4),10);
+    var m=parseInt(String(e.date).slice(5,7),10);
+    if(isNaN(y)||y<2026){ miles2025+=Number(e.miles)||0; }
+    else if(y===2026){ if(m>=1&&m<=6) milesH1+=Number(e.miles)||0; else milesH2+=Number(e.miles)||0; }
+    else { miles2027+=Number(e.miles)||0; }
+  });
+  var elH1=$('rateH1'); if(elH1) elH1.textContent=num(milesH1)+' mi · '+money(milesH1*0.725);
+  var elH2=$('rateH2'); if(elH2) elH2.textContent=num(milesH2)+' mi · '+money(milesH2*0.76);
+  var row25=$('rate2025Row'); var el25=$('rate2025');
+  if(row25&&el25){ if(miles2025>0){ row25.style.display='flex'; el25.textContent=num(miles2025)+' mi · '+money(miles2025*0.70); } else { row25.style.display='none'; } }
+  var row27=$('rate2027Row'); var el27=$('rate2027');
+  if(row27&&el27){ if(miles2027>0){ row27.style.display='flex'; el27.textContent=num(miles2027)+' mi · '+money(miles2027*0.76); } else { row27.style.display='none'; } }
   var taxableRaw=allGross-allExp-deduction;
   var taxable=Math.max(0, taxableRaw);
   $('taxDeduction').textContent=money(deduction);
@@ -520,7 +635,7 @@ function recalc(){
       jarLastEl.textContent='Log a dash and you\'ll see here exactly what to set aside from that dash.';
     } else {
       var lastEntry=entries.slice().sort(function(a,b){return b.date.localeCompare(a.date) || b.id-a.id})[0];
-      var lastTaxable=Math.max(0, entryTotal(lastEntry)-lastEntry.expenses-(lastEntry.miles*rate));
+      var lastTaxable=Math.max(0, entryTotal(lastEntry)-lastEntry.expenses-deductionForEntry(lastEntry));
       var lastJar=lastTaxable*(jarPct/100);
       var lastDate=new Date(lastEntry.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
       jarLastEl.textContent='From your last dash ('+lastDate+'): set aside '+money(lastJar)+' — that\'s '+jarPct+'% of its '+money(lastTaxable)+' taxable profit. Every dash below shows its own set-aside amount.';
@@ -545,11 +660,10 @@ function renderEntries(list){
   $('emptyState').style.display = entries.length===0 ? 'block':'none';
   // newest first
   var sorted=list.slice().sort(function(a,b){return b.date.localeCompare(a.date) || b.id-a.id});
-  var jarRate=parseFloat($('irsRate').value||0.7);
   var jarPctNow=parseFloat(($('taxJarPct')||{}).value||20); if(isNaN(jarPctNow)) jarPctNow=20; jarPctNow=Math.min(25,Math.max(15,jarPctNow));
   sorted.forEach(function(e){
     var total=entryTotal(e); var net=total-e.expenses; var pm=e.miles>0? total/e.miles:0; var ph=e.hours>0? net/e.hours:0;
-    var dashTaxable=Math.max(0, total-e.expenses-(e.miles*jarRate));
+    var dashTaxable=Math.max(0, total-e.expenses-deductionForEntry(e));
     var dashJar=dashTaxable*(jarPctNow/100);
     var d=new Date(e.date+'T12:00:00');
     var dateLabel=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
@@ -662,7 +776,6 @@ function warnToast(m){showToast(m)}
 var segBtns=document.querySelectorAll('.seg button');
 for(var i=0;i<segBtns.length;i++){ segBtns[i].addEventListener('click',function(){ for(var j=0;j<segBtns.length;j++) segBtns[j].classList.remove('active'); this.classList.add('active'); filter=this.getAttribute('data-filter'); recalc(); }); }
 
-$('irsRate').addEventListener('input',recalc);
 $('goalInput').addEventListener('input',recalc);
 if($('taxJarPct')){
   $('taxJarPct').addEventListener('input',function(){ if($('taxJarRange')) $('taxJarRange').value=$('taxJarPct').value; recalc(); });
@@ -707,9 +820,10 @@ function buildBackup(){
     version: 1,
     exportedAt: new Date().toISOString(),
     settings: {
-      irsRate: parseFloat($('irsRate').value||0.7),
       taxJarPct: jarVal,
-      goal: parseFloat($('goalInput').value||400)
+      goal: parseFloat($('goalInput').value||400),
+      offerFloorMile: parseFloat(($('oFloorMile')||{}).value) || 1,
+      offerFloorHour: parseFloat(($('oFloorHour')||{}).value) || 20
     },
     entries: entries
   };
@@ -765,9 +879,11 @@ $('restoreConfirmBtn').addEventListener('click', function(){
   idCounter = entries.length + 1;
   if(pendingRestore.settings){
     var s = pendingRestore.settings;
-    if(!isNaN(Number(s.irsRate))) $('irsRate').value = Number(s.irsRate);
     if(!isNaN(Number(s.goal))) $('goalInput').value = Number(s.goal);
     if(!isNaN(Number(s.taxJarPct))){ var p = Math.min(25, Math.max(15, Number(s.taxJarPct))); $('taxJarPct').value = p; $('taxJarRange').value = p; }
+    if(Number(s.offerFloorMile) > 0) $('oFloorMile').value = Number(s.offerFloorMile).toFixed(2);
+    if(Number(s.offerFloorHour) > 0) $('oFloorHour').value = Number(s.offerFloorHour);
+    saveOfferFloors(); calcOffer();
   }
   pendingRestore = null;
   $('restoreBar').classList.remove('show');
@@ -828,6 +944,73 @@ window.addEventListener('appinstalled', function(){
   var row = $('installPromptRow'); if(row) row.hidden = true;
   showToast('Dash Log is on your home screen ✓');
 });
+
+/* ---------- Offer check: take it or pass ---------- */
+var OFFER_FLOORS_KEY = 'dash-log-offer-floors-v1';
+function offerVal(id){ var v = parseFloat(($(id)||{}).value); return isNaN(v) || v < 0 ? 0 : v; }
+function saveOfferFloors(){
+  try{ localStorage.setItem(OFFER_FLOORS_KEY, JSON.stringify({perMile: offerVal('oFloorMile') || 1, perHour: offerVal('oFloorHour') || 20})); }catch(err){}
+}
+function loadOfferFloors(){
+  try{
+    var raw = localStorage.getItem(OFFER_FLOORS_KEY);
+    if(!raw) return;
+    var f = JSON.parse(raw);
+    if(f && Number(f.perMile) > 0) $('oFloorMile').value = Number(f.perMile).toFixed(2);
+    if(f && Number(f.perHour) > 0) $('oFloorHour').value = Number(f.perHour);
+  }catch(err){}
+}
+function calcOffer(){
+  var pay = offerVal('oPay'), shown = offerVal('oShown'), pickup = offerVal('oPickup'), ret = offerVal('oReturn'), mins = offerVal('oMinutes');
+  var floorMile = offerVal('oFloorMile') || 1, floorHour = offerVal('oFloorHour') || 20;
+  var totalMiles = shown + pickup + ret;
+  var box = $('oVerdict'), word = $('oVerdictWord'), why = $('oVerdictWhy');
+  $('oPerMileSub').textContent = 'your floor: ' + money(floorMile);
+  $('oPerHourSub').textContent = 'your floor: ' + money(floorHour);
+  if(pay <= 0 || totalMiles <= 0){
+    box.className = 'verdict';
+    word.textContent = 'Enter an offer';
+    why.textContent = 'Pay + miles shown is enough to start. Add pickup, return, and minutes for the honest number — that\'s where bad offers hide.';
+    $('oTotalMiles').textContent = totalMiles > 0 ? num(totalMiles) : '—';
+    $('oMilesBreakdown').textContent = totalMiles > 0 ? num(shown) + ' shown + ' + num(pickup) + ' pickup + ' + num(ret) + ' return' : 'shown + pickup + return';
+    $('oPerMile').textContent = '—'; $('oPerHour').textContent = '—'; $('oPerMinute').textContent = '—';
+    $('oEquation').textContent = '';
+    return;
+  }
+  var perMile = pay / totalMiles;
+  var perMinute = mins > 0 ? pay / mins : 0;
+  var perHour = mins > 0 ? pay / (mins / 60) : 0;
+  $('oTotalMiles').textContent = num(totalMiles);
+  $('oMilesBreakdown').textContent = num(shown) + ' shown + ' + num(pickup) + ' pickup + ' + num(ret) + ' return';
+  $('oPerMile').textContent = money(perMile);
+  $('oPerHour').textContent = mins > 0 ? money(perHour) : '—';
+  $('oPerMinute').textContent = mins > 0 ? money(perMinute) : '—';
+  var ratio = perMile / floorMile;
+  if(mins > 0) ratio = Math.min(ratio, perHour / floorHour);
+  var needForMileFloor = floorMile * totalMiles;
+  if(ratio >= 1){
+    box.className = 'verdict green'; word.textContent = 'Take it ✓';
+    why.textContent = 'Clears your ' + money(floorMile) + '/mile floor' + (mins > 0 ? ' and your ' + money(floorHour) + '/hour floor' : '') + ' — even counting pickup and return miles. Go.';
+  } else if(ratio >= 0.8){
+    box.className = 'verdict amber'; word.textContent = 'Maybe…';
+    why.textContent = 'Close to your line, not over it. It would take ' + money(needForMileFloor) + ' to hit ' + money(floorMile) + '/total-mile on ' + num(totalMiles) + ' miles. Take it if it lands you somewhere busy or the night is slow — pass if better offers are coming.';
+  } else {
+    box.className = 'verdict red'; word.textContent = 'Pass ✕';
+    why.textContent = 'Well under your line. This would need to pay ' + money(needForMileFloor) + ' to hit ' + money(floorMile) + '/total-mile — it\'s short by ' + money(needForMileFloor - pay) + '. Decline and wait for the next one.';
+  }
+  var rate = rateForDate(todayISO());
+  $('oEquation').textContent = money(pay) + ' ÷ ' + num(totalMiles) + ' total miles = ' + money(perMile) + '/mile' + (mins > 0 ? ' · ' + money(pay) + ' in ' + num(mins) + ' min = ' + money(perMinute) + '/min (' + money(perHour) + '/hr)' : ' · add minutes for the $/hour') + '. Those ' + num(totalMiles) + ' miles are also a ' + money(totalMiles * rate) + ' mileage deduction at the ' + money(rate) + '/mile IRS rate.';
+}
+['oPay','oShown','oPickup','oReturn','oMinutes'].forEach(function(id){ if($(id)) $(id).addEventListener('input', calcOffer); });
+['oFloorMile','oFloorHour'].forEach(function(id){ if($(id)) $(id).addEventListener('input', function(){ saveOfferFloors(); calcOffer(); }); });
+var returnBtns = document.querySelectorAll('[data-return]');
+for(var r = 0; r < returnBtns.length; r++){ returnBtns[r].addEventListener('click', function(){ $('oReturn').value = this.getAttribute('data-return'); calcOffer(); }); }
+if($('oClear')) $('oClear').addEventListener('click', function(){
+  ['oPay','oShown','oPickup','oReturn','oMinutes'].forEach(function(id){ $(id).value = ''; });
+  calcOffer(); $('oPay').focus();
+});
+loadOfferFloors();
+calcOffer();
 
 loadEntries();
 recalc();
